@@ -1,6 +1,7 @@
 import Footer from "../components/Footer";
 import Hero from "../components/Hero";
 import FeatureCard from "../components/FeatureCard";
+import UrlDetector from "../components/UrlDetector";
 import ScamDetector from "../components/ScamDetector";
 
 function Home() {
@@ -114,6 +115,7 @@ function Home() {
 
       {/* AI Scam Detector */}
       <ScamDetector />
+      <UrlDetector />
 
       <Footer />
     </>

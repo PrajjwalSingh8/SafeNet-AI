@@ -52,7 +52,44 @@ def detect():
         "confidence": "99%",
         "reason": ["No suspicious keyword found."]
     }
+@app.route("/check-url", methods=["POST"])
+def check_url():
 
+    data = request.get_json()
 
+    url = data.get("url", "").lower()
+
+    suspicious = [
+        "login",
+        "verify",
+        "bank",
+        "otp",
+        "free",
+        "gift",
+        "winner",
+        "security",
+        ".xyz",
+        ".top",
+        ".click",
+    ]
+
+    found = []
+
+    for word in suspicious:
+        if word in url:
+            found.append(word)
+
+    if found:
+        return {
+            "status": "🚨 Suspicious Website",
+            "confidence": "95%",
+            "reason": found,
+        }
+
+    return {
+        "status": "✅ Safe Website",
+        "confidence": "99%",
+        "reason": ["No suspicious keyword found."],
+    } 
 if __name__ == "__main__":
     app.run(debug=True)
