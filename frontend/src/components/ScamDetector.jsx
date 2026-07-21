@@ -25,6 +25,23 @@ function ScamDetector() {
       const data = await response.json();
 
       setResult(data);
+
+      // Save Scan History
+      const newScan = {
+        type: "Scam Detector",
+        result: data.status,
+        time: new Date().toLocaleString(),
+      };
+
+      const history =
+        JSON.parse(localStorage.getItem("scanHistory")) || [];
+
+      history.unshift(newScan);
+
+      localStorage.setItem(
+        "scanHistory",
+        JSON.stringify(history)
+      );
     } catch (error) {
       setResult({
         status: "❌ Backend Connection Failed",
@@ -100,17 +117,14 @@ function ScamDetector() {
             background: "#1f2937",
             padding: "30px",
             borderRadius: "20px",
-            border:
-              result.status.includes("Scam")
-                ? "2px solid red"
-                : "2px solid #22c55e",
+            border: result.status.includes("Scam")
+              ? "2px solid red"
+              : "2px solid #22c55e",
           }}
         >
           <h2>{result.status}</h2>
 
-          <h3>
-            Confidence : {result.confidence}
-          </h3>
+          <h3>Confidence : {result.confidence}</h3>
 
           <h3>Reason</h3>
 

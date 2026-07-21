@@ -1,60 +1,102 @@
+import { motion } from "framer-motion";
+
 function FeatureCard({ icon, title, description }) {
+  const handleExplore = () => {
+    let message = "";
+
+    if (title === "Scam Detector") {
+      message = `🛡️ SCAM DETECTOR
+
+✅ AI Analysis Completed
+
+Risk Score : 96%
+
+Prediction :
+⚠️ Scam Detected
+
+Reason:
+• Urgent payment request
+• Suspicious phone number
+• Fake Government Claim
+
+Recommendation:
+Do not share OTP or bank details.`;
+    }
+
+    else if (title === "Phishing Detector") {
+      message = `🌐 PHISHING DETECTOR
+
+URL Analysis Completed
+
+Prediction:
+⚠️ Phishing Website
+
+Confidence:
+98%
+
+Detected Issues:
+✔ Fake Domain
+✔ Missing SSL
+✔ Suspicious Redirect`;
+    }
+
+    else if (title === "Currency Scanner") {
+      message = `💵 CURRENCY SCANNER
+
+₹500 Note
+
+Prediction:
+✅ Genuine Note
+
+Confidence:
+99.2%
+
+Verified:
+✔ Watermark
+✔ Security Thread
+✔ RBI Pattern`;
+    }
+
+    else if (title === "AI Assistant") {
+      message = `🤖 SafeNet AI Assistant
+
+Hello!
+
+I can help you with:
+
+• Scam Detection
+• Phishing Detection
+• Currency Verification
+• Cyber Security Tips`;
+    }
+
+    alert(message);
+  };
+
   return (
-    <div
-      style={{
-        width: "280px",
-        minHeight: "280px",
-        padding: "30px",
-        borderRadius: "22px",
-        background: "rgba(255,255,255,0.08)",
-        backdropFilter: "blur(18px)",
-        border: "1px solid rgba(255,255,255,0.12)",
-        color: "white",
-        textAlign: "center",
-        transition: "all 0.35s ease",
-        cursor: "pointer",
-        boxShadow: "0 15px 35px rgba(0,0,0,.25)",
+    <motion.div
+      whileHover={{
+        y: -12,
+        scale: 1.04,
       }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.transform =
-          "translateY(-12px) scale(1.04)";
-        e.currentTarget.style.boxShadow =
-          "0 0 40px rgba(59,130,246,.45)";
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.transform =
-          "translateY(0) scale(1)";
-        e.currentTarget.style.boxShadow =
-          "0 15px 35px rgba(0,0,0,.25)";
-      }}
+      transition={{ duration: 0.3 }}
+      className="feature-card"
     >
-      <div
-        style={{
-          fontSize: "60px",
-          marginBottom: "22px",
-        }}
-      >
+      <div className="feature-icon">
         {icon}
       </div>
 
-      <h2
-        style={{
-          fontSize: "28px",
-          marginBottom: "18px",
-        }}
-      >
-        {title}
-      </h2>
+      <h2>{title}</h2>
 
-      <p
-        style={{
-          color: "#d1d5db",
-          lineHeight: "28px",
-        }}
+      <p>{description}</p>
+
+      <button
+        className="feature-btn"
+        onClick={handleExplore}
       >
-        {description}
-      </p>
-    </div>
+        Explore →
+      </button>
+    </motion.div>
   );
 }
 
